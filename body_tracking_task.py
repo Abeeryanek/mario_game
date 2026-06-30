@@ -107,24 +107,8 @@ def custom_input_thread(stop_event):
     cap.release()
     cv2.destroyAllWindows()
 
-    ##ToDO: Implementieren Sie mittels OpenCV (cv2) und Mediapipe (mp) das Tracking Ihres Körpers.
-    ## Greifen Sie auf den aktuellen Frame Ihrer Webcam zu und geben Sie diesen an die Methode
-    ## "getMarkerListAndShowMarkers(frame, showBodyMarkers)", welche unten ebenfalls implementiert werden soll.
-    ## Diese liefert sowohl einen überarbeiteten Frame, indem die Marker eingezeichnet sind als auch eine
-    ## Liste aller Marker und deren Positionen.
-    ## Diese Markerliste soll anschließend dem "custom_input_loop(markerList)" übergeben werden.
-    ## Zuletzt sollen Sie den Videofeed mit dem angepassten Frame anzeigen mit dem Aufruf der Methode
-    ## "displayWebcam(frame, markerList)"
-    ## mittels "stop_event.is_set()" können Sie abfragen ob das Spiel gestoppt wurde. Das können Sie für die
-    ## Schleifenbedingung ihres Kamerazugriffs nutzen.
-
 def getMarkerListAndShowMarkers(frame, showBodyMarkers):
-    ##ToDO: Diese Methode nimmt den aktuellen Frame und die Information,
-    ## ob die Marker im aktuellen Frame angezeigt werden sollen.
-    ## Ermitteln Sie die Markerliste mit den Positionen aller Marker
-    ## und zeichnen Sie die Marker in den Frame, sofern showBodyMarkers == True ist.
 
-    # REPLACE WITH ACTUAL IMPLEMENTATION
     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     results = pose.process(frame_rgb)
     markerList = results.pose_landmarks if results.pose_landmarks else None
@@ -136,8 +120,6 @@ def getMarkerListAndShowMarkers(frame, showBodyMarkers):
 
     return frame, markerList
 
-
-## This method should not be changed.
 def displayWebcam(frame, markerList):
     if showAnonymization:
         frame = displayAnonymization(frame, markerList)
@@ -147,7 +129,6 @@ def displayWebcam(frame, markerList):
     global playerFrame
     playerFrame = mirrored_frame
 
-## This method should not be changed.
 def getPlayerFrame():
     return playerFrame
 
